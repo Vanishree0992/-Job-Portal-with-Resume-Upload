@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h2 class="mb-4 text-center reveal">Available Jobs</h2>
+
+<div class="row g-3">
+  {% for job in jobs %}
+    <div class="col-md-4 reveal">
+      <div class="card card-soft p-3">
+        <h5>{{ job.title }}</h5>
+        <div class="small-muted">{{ job.company }} - {{ job.location }}</div>
+        <p class="mt-2">{{ job.description|truncatewords:20 }}</p>
+        <a href="{% url 'core:job_detail' job.id %}" class="btn btn-gradient btn-sm">View Details</a>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12 text-center">No jobs posted yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}
